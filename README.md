@@ -1,14 +1,16 @@
 # 📱 News & Notes App - Tugas 8 PAM
 
 **Nama:** Muhammad Fadhilah Akbar
+
 **NIM:** 123140003
+
 **Mata Kuliah:** IF25-22017 Pengembangan Aplikasi Mobile
 
 ---
 
 ## 📋 Deskripsi
 
-News & Notes App adalah aplikasi gabungan **News Reader (Tugas 6)** dan **Notes App (Tugas 7)** berbasis **Kotlin Multiplatform (KMP)** dengan **Compose Multiplatform**. Tugas 8 berfokus pada implementasi **Platform-Specific Features** menggunakan **Koin Dependency Injection**, **expect/actual pattern** untuk DeviceInfo dan NetworkMonitor, serta akses **Platform APIs** seperti informasi perangkat, status jaringan, dan status baterai secara real-time.
+News & Notes App adalah aplikasi gabungan News Reader (Tugas 6) dan Notes App (Tugas 7) berbasis Kotlin Multiplatform (KMP) dengan Compose Multiplatform. Tugas 8 berfokus pada implementasi Platform-Specific Features menggunakan Koin Dependency Injection, expect/actual pattern untuk DeviceInfo dan NetworkMonitor, serta akses Platform APIs seperti informasi perangkat, status jaringan, dan status baterai secara real-time.
 
 ---
 
@@ -88,7 +90,7 @@ composeApp/src/
 
 ## ✅ Fitur yang Diimplementasikan
 
-### 1. Koin Dependency Injection (25%)
+### 1. Koin Dependency Injection
 
 Setup Koin sebagai DI framework untuk seluruh app:
 
@@ -110,7 +112,7 @@ val deviceInfo  : DeviceInfo  = koinInject()
 val batteryInfo : BatteryInfo = koinInject()
 ```
 
-### 2. expect/actual Pattern (25%)
+### 2. expect/actual Pattern
 
 Implementasi `DeviceInfo` dan `NetworkMonitor` dengan expect/actual:
 
@@ -130,7 +132,7 @@ Implementasi `DeviceInfo` dan `NetworkMonitor` dengan expect/actual:
 | `isConnected()` | `ConnectivityManager.activeNetwork` |
 | `observeConnectivity()` | `Flow<Boolean>` via `NetworkCallback` |
 
-### 3. UI Integration (20%)
+### 3. UI Integration
 
 **Device Info di Settings Screen:**
 - Nama perangkat (misal: `Xiaomi 23013RK75C`)
@@ -143,14 +145,13 @@ Implementasi `DeviceInfo` dan `NetworkMonitor` dengan expect/actual:
 - Animasi `expandVertically` / `shrinkVertically`
 - Menghilang otomatis saat koneksi kembali
 
-**Battery Info di Settings Screen (BONUS):**
+**Battery Info di Settings Screen :**
 - Level baterai dengan `LinearProgressIndicator` berwarna
 - Status: Mengisi Daya / Penuh / Tidak Mengisi Daya
 - Icon baterai dinamis sesuai level
-- **Auto-refresh setiap 3 detik** via `LaunchedEffect`
-- **Tombol refresh manual** 🔄 untuk update instan
+- Auto-refresh setiap 1 detik via `LaunchedEffect`
 
-### 4. Architecture (20%)
+### 4. Architecture
 
 ```
 commonMain
@@ -181,7 +182,7 @@ Koin DI Graph:
     └── ProfileViewModel
 ```
 
-### 5. Code Quality (10%)
+### 5. Code Quality
 
 - `expect/actual` terpisah rapi di folder `platform/`
 - Koin module terpisah di folder `di/`
@@ -191,7 +192,7 @@ Koin DI Graph:
 
 ---
 
-## 🌟 BONUS — BatteryInfo expect/actual (+10%)
+## 🌟 BONUS — BatteryInfo expect/actual
 
 Implementasi `BatteryInfo` dengan expect/actual:
 
@@ -223,14 +224,15 @@ actual class BatteryInfo(context: Context) {
 
 | Screen | Deskripsi |
 |--------|-----------|
-| `screenshot_settings_device.png` | Settings — informasi perangkat dari DeviceInfo |
-| `screenshot_settings_battery.png` | Settings — status baterai real-time BatteryInfo |
-| `screenshot_network_offline.png` | Network indicator merah saat offline |
-| `screenshot_network_online.png` | Network indicator hilang saat online |
-| `screenshot_news.png` | Halaman berita dengan hamburger & network indicator |
-| `screenshot_notes.png` | Halaman catatan dengan hamburger & network indicator |
-| `screenshot_favorites.png` | Favorit gabungan News + Notes |
-| `screenshot_darkmode.png` | Dark mode aktif semua halaman |
+| Nama File & Preview | Deskripsi |
+| <details><summary><code>screenshot_settings_device.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/a5282dcc-ce99-445a-940e-e85a1a47c82d" /></details> | Settings - informasi perangkat dari DeviceInfo |
+| <details><summary><code>screenshot_settings_battery.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/acafc915-febd-498d-8317-b9c9ee15c857" /></details> | Settings - status baterai real-time BatteryInfo |
+| <details><summary><code>screenshot_network_offline.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/2cb2617a-a8d2-4023-a199-452dcc5a5c1d" /></details> | Network indicator merah saat offline |
+| <details><summary><code>screenshot_network_online.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/8ea6e0de-9e07-494b-9fdb-dde144eaf9cc" /></details> | Network indicator hilang saat online |
+| <details><summary><code>screenshot_news.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/34c0302a-34ef-442e-9b67-30096293f666" /></details> | Halaman berita dengan hamburger & network indicator |
+| <details><summary><code>screenshot_notes.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/8059b9af-556f-4083-ae38-fc95089337b4" /></details> | Halaman catatan dengan hamburger & network indicator |
+| <details><summary><code>screenshot_favorites.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/ad6df280-5389-4cbe-9dbe-b192be0b6311" /></details> | Favorit gabungan News + Notes |
+| <details><summary><code>screenshot_darkmode.png</code></summary><br><img width="300" height="600" alt="Image" src="https://github.com/user-attachments/assets/0b0b38b6-d57d-42f8-8180-6f4cea2b1704" /></details> | Dark mode aktif semua halaman |
 
 ---
 
@@ -238,9 +240,7 @@ actual class BatteryInfo(context: Context) {
 
 | Fitur | Link | Keterangan |
 | :--- | :--- | :--- |
-| **Video Demo** | [▶️ Tonton Video Demo (Google Drive)](https://drive.google.com/your-link-here) | `demo_week8.mp4` (≤ 45 detik) |
-
-> Video menunjukkan: DI via Koin → Device Info di Settings → Network indicator (airplane mode ON/OFF) → Battery status real-time + tombol refresh manual
+| **Video Demo** | [▶️ Tonton Video Demo (Google Drive)](https://drive.google.com/file/d/1vZo8ZnzA6DzdE7TY9bV-P1QVlMzX_qkz/view?usp=drivesdk) | `demo_week8.mp4` (≤ 45 detik) |
 
 ---
 
@@ -262,7 +262,7 @@ actual class BatteryInfo(context: Context) {
 
 ---
 
-## 📦 Dependencies Tambahan (vs Tugas 7)
+## 📦 Dependencies Tambahan
 
 ```kotlin
 // build.gradle.kts — TAMBAHAN untuk Tugas 8
@@ -288,14 +288,14 @@ implementation("io.insert-koin:koin-androidx-compose:3.5.3")
 
 ## 📊 Pemenuhan Rubrik Penilaian
 
-| Komponen | Bobot | Status | Implementasi |
-|---|---|---|---|
-| **Koin DI Setup** | 25% | ✅ | `MyApplication` + `platformModule` + semua dependencies injected via Koin |
-| **expect/actual Pattern** | 25% | ✅ | `DeviceInfo` + `NetworkMonitor` expect/actual lengkap di commonMain & androidMain |
-| **UI Integration** | 20% | ✅ | Device info di Settings, Network indicator animasi di semua halaman utama |
-| **Architecture** | 20% | ✅ | Folder `platform/` & `di/` terpisah rapi, interface di common, impl di platform |
-| **Code Quality** | 10% | ✅ | Komentar dokumentasi, Single Responsibility, tidak ada platform code di common |
-| **Bonus BatteryInfo** | +10% | ✅ | BatteryInfo expect/actual + UI real-time + auto-refresh + manual refresh |
+| Komponen | Implementasi |
+|---|---|
+| **Koin DI Setup** | `MyApplication` + `platformModule` + semua dependencies injected via Koin |
+| **expect/actual Pattern** | `DeviceInfo` + `NetworkMonitor` expect/actual lengkap di commonMain & androidMain |
+| **UI Integration** | Device info di Settings, Network indicator animasi di semua halaman utama |
+| **Architecture** |  Folder `platform/` & `di/` terpisah rapi, interface di common, impl di platform |
+| **Code Quality** |  Komentar dokumentasi, Single Responsibility, tidak ada platform code di common |
+| **Bonus BatteryInfo** |  BatteryInfo expect/actual + UI real-time + auto-refresh + manual refresh |
 
 ---
 

@@ -240,7 +240,7 @@ actual class BatteryInfo(context: Context) {
 
 | Fitur | Link | Keterangan |
 | :--- | :--- | :--- |
-| **Video Demo** | [▶️ Tonton Video Demo (Google Drive)](https://drive.google.com/file/d/1vZo8ZnzA6DzdE7TY9bV-P1QVlMzX_qkz/view?usp=drivesdk) | `demo_week8.mp4` (≤ 45 detik) |
+| **Video Demo** | [▶️ Tonton Video Demo (Google Drive)](https://drive.google.com/file/d/1vZo8ZnzA6DzdE7TY9bV-P1QVlMzX_qkz/view?usp=drivesdk) | `demo_week8.mp4`|
 
 ---
 
